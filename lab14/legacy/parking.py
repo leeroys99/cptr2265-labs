@@ -4,6 +4,14 @@
 import csv
 from utils import fmt_money, fmt_money2, pad, calc_tax
 
+STUDENT_PREMIUM_RATE = 45
+STUDENT_STANDARD_RATE = 30
+FACULTY_PREMIUM_RATE = 60
+FACULTY_STANDARD_RATE = 40
+VISITOR_RATE = 15
+CARPOOL_MULTIPLIER = 0.5
+LONG_TERM_DISCOUNT = 0.1
+
 # Code smel: Global variables
 TOTAL = 0          # running total of revenue, updated everywhere
 COUNT = 0
@@ -66,27 +74,27 @@ class ParkingManager:
             # figure out the fee    # Code smell: Magic numbers and duplicate code
             if p.t == "S":
                 if p.lot == "A" or p.lot == "B":
-                    x = 45 * p.months
+                    x = STUDENT_PREMIUM_RATE * p.months
                 else:
-                    x = 30 * p.months
+                    x = STUDENT_STANDARD_RATE * p.months
                 if p.months >= 4:
-                    x = x - (x * 0.1)
+                    x = x - (x * LONG_TERM_DISCOUNT)
             elif p.t == "F":
                 if p.lot == "A" or p.lot == "B":
-                    x = 60 * p.months
+                    x = FACULTY_PREMIUM_RATE * p.months
                 else:
-                    x = 40 * p.months
+                    x = FACULTY_STANDARD_RATE * p.months
                 if p.months >= 4:
-                    x = x - (x * 0.1)
+                    x = x - (x * LONG_TERM_DISCOUNT)
             elif p.t == "C":
                 if p.lot == "A" or p.lot == "B":
-                    x = 45 * p.months * 0.5
+                    x = STUDENT_PREMIUM_RATE * p.months * CARPOOL_MULTIPLIER
                 else:
-                    x = 30 * p.months * 0.5
+                    x = STUDENT_STANDARD_RATE * p.months * CARPOOL_MULTIPLIER
                 if p.months >= 4:
-                    x = x - (x * 0.1)
+                    x = x - (x * LONG_TERM_DISCOUNT)
             elif p.t == "V":
-                x = 15 * p.months
+                x = VISITOR_RATE * p.months
             else:
                 ERRS.append("unknown type " + p.t + " for " + p.sid)
                 continue
