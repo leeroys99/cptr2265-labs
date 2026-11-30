@@ -66,6 +66,21 @@ class ParkingManager:
             if p.sid == sid:
                 p.violations.append(code)
 
+    def calculate_fines(self, p):
+        v = 0
+        for c in p.violations:
+            if c == "NP":
+                v = v + 25
+            elif c == "WL":
+                v = v + 35
+            elif c == "FL":
+                v = v + 100
+            elif c == "HC":
+                v = v + 250
+        if p.t == "F" and v > 0:
+            v = v - 10
+        return v
+
     # Code smell: Long method and poor naming
     def calculate_billing(self):
         global TOTAL, COUNT
@@ -100,18 +115,7 @@ class ParkingManager:
                 continue
 
             # violations
-            v = 0
-            for c in p.violations:
-                if c == "NP":        # no permit displayed
-                    v = v + 25
-                elif c == "WL":      # wrong lot
-                    v = v + 35
-                elif c == "FL":      # fire lane
-                    v = v + 100
-                elif c == "HC":      # handicap spot
-                    v = v + 250
-            if p.t == "F" and v > 0:
-                v = v - 10       # faculty courtesy
+            v = self.calculate_fines(p)
 
             # tax only on permit not on fines
             tx = calc_tax(x)
