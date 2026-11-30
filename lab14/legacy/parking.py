@@ -4,11 +4,13 @@
 import csv
 from utils import fmt_money, fmt_money2, pad, calc_tax
 
+# Code smel: Global variables
 TOTAL = 0          # running total of revenue, updated everywhere
 COUNT = 0
 ERRS = []
 
 
+# Code smell: Long parameter list
 class Permit:
     def __init__(self, first, last, sid, email, plate, state, make, model, t, lot, start, months):
         self.first = first
@@ -56,11 +58,12 @@ class ParkingManager:
             if p.sid == sid:
                 p.violations.append(code)
 
+    # Code smell: Long method and poor naming
     def doIt(self):
         global TOTAL, COUNT
         out = []
         for p in self.permits:
-            # figure out the fee
+            # figure out the fee    # Code smell: Magic numbers and duplicate code
             if p.t == "S":
                 if p.lot == "A" or p.lot == "B":
                     x = 45 * p.months
