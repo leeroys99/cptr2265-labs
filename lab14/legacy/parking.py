@@ -66,6 +66,11 @@ class ParkingManager:
             if p.sid == sid:
                 p.violations.append(code)
 
+    def apply_discount(self, amount, months):
+        if months >= 4:
+            return amount - (amount * LONG_TERM_DISCOUNT)
+        return amount
+
     def calculate_fines(self, p):
         v = 0
         for c in p.violations:
@@ -81,6 +86,7 @@ class ParkingManager:
             v = v - 10
         return v
 
+
     # Code smell: Long method and poor naming
     def calculate_billing(self):
         global TOTAL, COUNT
@@ -92,22 +98,19 @@ class ParkingManager:
                     x = STUDENT_PREMIUM_RATE * p.months
                 else:
                     x = STUDENT_STANDARD_RATE * p.months
-                if p.months >= 4:
-                    x = x - (x * LONG_TERM_DISCOUNT)
+                x = self.apply_discount(x, p.months)
             elif p.t == "F":
                 if p.lot == "A" or p.lot == "B":
                     x = FACULTY_PREMIUM_RATE * p.months
                 else:
                     x = FACULTY_STANDARD_RATE * p.months
-                if p.months >= 4:
-                    x = x - (x * LONG_TERM_DISCOUNT)
+                x = self.apply_discount(x, p.months)
             elif p.t == "C":
                 if p.lot == "A" or p.lot == "B":
                     x = STUDENT_PREMIUM_RATE * p.months * CARPOOL_MULTIPLIER
                 else:
                     x = STUDENT_STANDARD_RATE * p.months * CARPOOL_MULTIPLIER
-                if p.months >= 4:
-                    x = x - (x * LONG_TERM_DISCOUNT)
+                x = self.apply_discount(x, p.months)
             elif p.t == "V":
                 x = VISITOR_RATE * p.months
             else:
