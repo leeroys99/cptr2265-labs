@@ -59,7 +59,7 @@ class ParkingManager:
                 p.violations.append(code)
 
     # Code smell: Long method and poor naming
-    def doIt(self):
+    def calculate_billing(self):
         global TOTAL, COUNT
         out = []
         for p in self.permits:
